@@ -212,12 +212,15 @@ class MarkdownToPDF:
             'markdown.extensions.tables',
             'markdown.extensions.nl2br',
             'markdown.extensions.sane_lists',
+            'markdown.extensions.toc',  # Always enable TOC for heading IDs and internal links
         ]
         
-        if self.enable_toc:
-            extensions.append('markdown.extensions.toc')
-        
-        extension_configs = {}
+        extension_configs = {
+            'markdown.extensions.toc': {
+                'permalink': False,  # Don't add permalink symbols
+                'toc_depth': '1-6',  # Include all heading levels
+            }
+        }
         
         # Convert Markdown to HTML
         md = markdown.Markdown(extensions=extensions, extension_configs=extension_configs)
@@ -227,9 +230,9 @@ class MarkdownToPDF:
         if self.enable_mermaid and diagram_images:
             html_content = self.replace_mermaid_with_images(html_content, diagram_images)
         
-        # Add TOC if enabled
+        # Add auto-generated TOC if enabled (manual TOC in markdown will work regardless)
         toc_html = ""
-        if self.enable_toc and hasattr(md, 'toc'):
+        if self.enable_toc and hasattr(md, 'toc') and md.toc:
             toc_html = f'<div class="toc"><h2>Table of Contents</h2>{md.toc}</div>'
         
         # Load CSS
