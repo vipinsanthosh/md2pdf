@@ -235,30 +235,88 @@ img {
 /* Table of Contents */
 .toc {
     background-color: #f8f9fa;
-    border: 1px solid #e1e4e8;
-    border-radius: 4px;
-    padding: 1.5em;
-    margin: 2em 0;
-    page-break-inside: avoid;
+    border: 2px solid #0066cc;
+    border-radius: 8px;
+    padding: 2em 2.5em;
+    margin: 2em 0 3em 0;
+    page-break-after: always; /* Ensure content starts on a new page after TOC */
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
 }
 
 .toc h2 {
     margin-top: 0;
-    border-bottom: none;
+    margin-bottom: 1em;
+    border-bottom: 2px solid #0066cc;
+    padding-bottom: 0.5em;
     color: #0066cc;
+    font-size: 1.8em;
 }
 
 .toc ul {
     list-style: none;
     padding-left: 0;
+    margin: 0.5em 0;
+}
+
+.toc ul ul {
+    padding-left: 2em;
+    margin-top: 0.3em;
+    margin-bottom: 0.3em;
+}
+
+.toc ul ul ul {
+    padding-left: 2em;
 }
 
 .toc li {
-    margin: 0.5em 0;
+    margin: 0.6em 0;
+    line-height: 1.5;
+}
+
+.toc > ul > li {
+    margin: 0.8em 0;
+    font-weight: 500;
+}
+
+.toc > ul > li > a {
+    font-size: 1.1em;
+    color: #1a1a1a;
+    font-weight: 600;
+}
+
+.toc ul ul > li > a {
+    color: #333;
+    font-size: 1em;
+}
+
+.toc ul ul ul > li > a {
+    color: #555;
+    font-size: 0.95em;
 }
 
 .toc a {
     border-bottom: none;
+    text-decoration: none;
+    display: inline-block;
+    transition: color 0.2s ease;
+}
+
+.toc a:hover {
+    color: #0066cc;
+}
+
+.toc li::before {
+    content: "▸";
+    color: #0066cc;
+    font-weight: bold;
+    display: inline-block;
+    width: 1.2em;
+    margin-left: -1.2em;
+}
+
+.toc > ul > li::before {
+    content: "▶";
+    font-size: 0.9em;
 }
 
 /* Syntax highlighting (Pygments) */
